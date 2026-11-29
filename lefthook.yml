@@ -8,3 +8,8 @@ pre-commit:
       glob: "*.mdx"
       run: pnpm tsx scripts/format-mdx.ts
       stage_fixed: true
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: trivy
+      glob: "pnpm-lock.yaml"
+      run: trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --quiet pnpm-lock.yaml
