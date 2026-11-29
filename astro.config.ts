@@ -2,7 +2,7 @@ import { satteri } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import { hastExternalLinksPlugin } from "#/lib/external-links";
 import { mdastLastModifiedPlugin } from "#/lib/last-modified";
@@ -12,6 +12,32 @@ import { hastUnwrapImagesPlugin } from "#/lib/unwrap-images";
 
 export default defineConfig({
   site: "https://vhnam.github.io",
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Space Grotesk",
+      cssVariable: "--font-space-grotesk",
+      weights: ["300 700"],
+      subsets: ["latin", "latin-ext", "vietnamese"],
+      fallbacks: ["sans-serif"],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      weights: ["100 900"],
+      subsets: ["latin", "latin-ext", "vietnamese"],
+      fallbacks: ["monospace"],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
+      weights: ["100 800"],
+      subsets: ["latin", "latin-ext", "vietnamese"],
+      fallbacks: ["monospace"],
+    },
+  ],
   integrations: [
     mdx(),
     pagefindIntegration(),

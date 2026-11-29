@@ -1,6 +1,8 @@
 ---
 import "#/styles/global.css";
 
+import { Font } from "astro:assets";
+
 import Footer from "#/components/common/footer.astro";
 import GoogleAnalytics from "#/components/common/google-analytics.astro";
 import Header from "#/components/common/header.astro";
@@ -28,6 +30,15 @@ const isProd = import.meta.env.PROD;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <Font
+      cssVariable="--font-space-grotesk"
+      preload={[{ subset: "latin" }, { subset: "vietnamese" }]}
+    />
+    <Font
+      cssVariable="--font-geist-mono"
+      preload={[{ subset: "latin" }, { subset: "vietnamese" }]}
+    />
+    <Font cssVariable="--font-jetbrains-mono" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="sitemap" href="/sitemap-index.xml">
     {isProd && (
