@@ -1,5 +1,23 @@
 # vhnam.github.io
 
+## [Unreleased]
+
+### Added
+
+- Nine more film posts on the `/gallery` page.
+- Pre-commit checks that block commits containing secrets (gitleaks) or dependencies with high or critical vulnerabilities (trivy).
+
+### Changed
+
+- Body text now uses Geist Mono in an extra-light weight with tighter letter spacing, replacing Source Serif 4.
+- Fonts are self-hosted through Astro's font provider, with Vietnamese glyphs preloaded and size-matched fallbacks so text shifts less while fonts load.
+- The "Nội dung" table of contents heading is now semibold.
+- Upgrade Astro to 7.4.13, `@astrojs/mdx` to 8.1.6, `@astrojs/markdown-satteri` to 0.4.10, and update Tailwind, Pagefind and tooling.
+
+### Fixed
+
+- Type errors in the reading-time and last-modified Markdown plugins caused by mismatched `satteri` versions.
+
 ## 6.7.0
 
 ### Added
