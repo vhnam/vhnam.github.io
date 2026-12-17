@@ -47,6 +47,7 @@ function parseArgs(argv: string[]): { kind: Kind; rawSlug: string } {
 function toSlug(raw: string) {
   const slug = slugify(raw, { lower: true, strict: true, locale: "vi" });
 
+  // nosemgrep: detect-redos -- the "-" between groups leaves one way to match, so no backtracking blowup
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     console.error(`Invalid slug: ${raw}`);
     process.exit(1);
