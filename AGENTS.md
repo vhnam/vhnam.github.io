@@ -53,6 +53,6 @@ Stay on this stack: Astro components, Tailwind utility classes, `src/lib/*` for 
 
 - Theme through CSS tokens in `src/styles/global.css` (`background`, `primary`, `secondary`, `accent-hobby`, `accent-software`). Hobby prose uses **secondary**; tutorial prose uses **primary**.
 - Markdown pipeline is `astro.config.ts` (Satteri plugins: reading time, last-modified, unwrap images, external links). Post MDX maps `img` / `code` / `h2` in `post-layout.astro`.
-- Format and lint with `pnpm check` / `pnpm format` (Biome + `scripts/format-mdx.ts`). Lefthook runs those on staged files, plus `gitleaks` (secrets in staged changes), `trivy` (HIGH/CRITICAL vulns when `pnpm-lock.yaml` changes) and `semgrep` (SAST on staged files). All three must be on `PATH` (`brew install gitleaks trivy semgrep`).
+- Format and lint with `pnpm check` / `pnpm format` (Biome + `scripts/format-mdx.ts`). Lefthook runs those on staged files, plus `gitleaks` (secrets in staged changes), `trivy` (HIGH/CRITICAL vulns when `pnpm-lock.yaml` changes) and `semgrep` (SAST on staged files, via `scripts/semgrep.sh` with [semgrep-rules](https://github.com/semgrep/semgrep-rules) pinned to one commit; run it with no args to scan the whole repo; `.github/workflows/semgrep.yml` runs it in CI and uploads results to code scanning). All three must be on `PATH` (`brew install gitleaks trivy semgrep`).
 
 UI or layout work: verify the changed flow in the browser (`pnpm dev`), including related routes that share the same state or components.
