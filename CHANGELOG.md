@@ -1,5 +1,21 @@
 # vhnam.github.io
 
+## [Unreleased]
+
+### Added
+
+- Dependabot opens weekly pull requests to keep GitHub Actions and npm packages current, skipping releases younger than seven days.
+- Semgrep static analysis in the pre-commit hook and on every pull request and push to `main`, with findings shown in GitHub code scanning. Rules come from `semgrep/semgrep-rules`, pinned to one commit.
+
+### Changed
+
+- Update `@astrojs/rss`, `@astrojs/sitemap` and `sharp` to their latest patch releases, and Lefthook to 2.3.2.
+
+### Security
+
+- GitHub Actions in the deploy workflow are pinned to commit SHAs, so a moved tag cannot change what runs.
+- pnpm waits seven days before installing a newly published package version.
+
 ## 6.7.1
 
 ### Added
